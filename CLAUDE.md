@@ -1,3 +1,7 @@
+@AGENTS.md
+
+As instruções permanentes do projeto estão em `AGENTS.md` (importado acima). Fluxo da dinâmica: `RUNBOOK.md`; briefing do MVP: `MVP_BRIEF.md`.
+
 <!-- ai-memory:start -->
 ## Long-term memory (ai-memory)
 

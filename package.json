@@ -9,7 +9,8 @@
     "preview": "vite preview",
     "lint": "eslint .",
     "typecheck": "tsc -b",
-    "test": "playwright test",
+    "test": "playwright test --grep @smoke",
+    "test:shots": "playwright test --grep @shots",
     "check": "npm run typecheck && npm run lint && npm run build",
     "db:types": "node scripts/db-types.mjs",
     "db:push": "node scripts/db-push.mjs",
@@ -59,3 +60,4 @@
     "vite": "^8.4.1"
   }
 }
+
