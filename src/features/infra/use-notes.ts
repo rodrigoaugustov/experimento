@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { isDemoMode } from '@/lib/env'
+import { env, isDemoMode } from '@/lib/env'
 import { supabase } from '@/lib/supabase'
 import { notesService } from '@/services/notes'
 import { useAuth } from '@/features/auth/auth-context'
@@ -11,7 +11,8 @@ const KEY = ['infra_notes']
 export function useNotes() {
   const qc = useQueryClient()
   const { user, loading } = useAuth()
-  const ready = isDemoMode || !loading
+  // Sem sessão (ex.: modo email antes do login) a consulta seria negada pela RLS, então só roda com sessão.
+  const ready = isDemoMode || env.authMode === 'public' || (!loading && !!user)
   const invalidate = () => qc.invalidateQueries({ queryKey: KEY })
 
   const list = useQuery({ queryKey: [...KEY, user?.id ?? 'anon'], queryFn: notesService.list, enabled: ready })

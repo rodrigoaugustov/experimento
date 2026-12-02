@@ -55,7 +55,7 @@ Segredos ficam em `.env.local` (nunca versionar, nunca imprimir). `.env.example`
 - Sem Supabase configurado/disponível o app entra em **modo demonstração** (localStorage, identificado na UI).
 
 ## IA (apenas quando o problema exigir)
-Chamadas a provedores de IA somente em Edge Function (server-side). Ver `docs/AI.md`. Nunca exponha chaves no navegador; não contrate serviços nem gere custo sem autorização.
+Já existe a Edge Function `ai` (OpenRouter) e o helper `askAI` em `src/services/ai.ts`: chat, classificação, extração, recomendações, análise e relatórios. Ver `docs/AI.md`. Chamadas a provedores só server-side; nunca exponha chaves no navegador; cada chamada tem custo: sem loops nem testes automáticos que chamem a IA, e sem trocar para modelo mais caro sem autorização.
 
 ## Resiliência
 - Deploy via CLI falhou → push em `main` dispara deploy pelo GitHub/Vercel (se conectado) ou `npx vercel deploy --prod --yes`.
