@@ -39,7 +39,8 @@ Projeto dedicado: ref em `SUPABASE_PROJECT_REF` (`.env.local`). A CLI usa `SUPAB
 - `public`: sem login, sem sessão (tabelas devem permitir `anon` explicitamente — evite escrita pública).
 - `anonymous` (padrão): visitante criado automaticamente; persistência individual sem cadastro. Controle de abuso: limite de logins anônimos por IP nas configurações de Auth (padrão 30/h) e, se necessário, CAPTCHA.
 - `email`: e-mail e senha; envolva as telas com `<AuthGate>`. Confirmação de e-mail desativada nesta instância para facilitar cadastro rápido.
-Alterar o modo exige novo deploy (variável de build): `npx vercel env rm/add VITE_AUTH_MODE production` e `npm run deploy`.
+Alterar o modo exige novo deploy (variável de build): `npx vercel env add VITE_AUTH_MODE production --value anonymous --force --yes` e `npm run deploy`.
+**Atenção (Windows):** defina variáveis da Vercel sempre com `--value`; enviar o valor por pipe no PowerShell 5 insere um caractere invisível (BOM) e quebra o app. Após o deploy, rode `E2E_BASE_URL=<url> npm test`; logo após um deploy a CDN pode levar alguns segundos e um teste pode falhar uma vez (há 1 retry).
 
 ### Modo demonstração
 Sem `VITE_SUPABASE_URL`/`VITE_SUPABASE_PUBLISHABLE_KEY` (ou `VITE_DEMO_MODE=true`), o app usa localStorage e mostra o selo "Modo demonstração". Para contingência: `VITE_DEMO_MODE=true` na Vercel + deploy.
