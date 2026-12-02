@@ -52,6 +52,7 @@ Segredos ficam em `.env.local` (nunca versionar, nunca imprimir). `.env.example`
 - Views: `with (security_invoker = true)`. Funções: `set search_path = ''`, `security invoker` por padrão.
 - Nunca desabilite RLS ou segurança para "contornar erro". Nunca use `service_role`/secret keys no frontend.
 - Auth: `VITE_AUTH_MODE=public|anonymous|email` (padrão `anonymous`). Detalhes no RUNBOOK.
+- **Decisão do usuário: construir SEM login/cadastro.** Mantenha `anonymous` (visitante automático, dados individuais por dispositivo via RLS). Não crie telas de conta, perfil ou rotas protegidas, a menos que o problema da dinâmica exija e o usuário autorize.
 - Sem Supabase configurado/disponível o app entra em **modo demonstração** (localStorage, identificado na UI).
 
 ## IA (apenas quando o problema exigir)
