@@ -18,5 +18,5 @@ export default defineConfig({
   ],
   webServer: remote
     ? undefined
-    : { command: `npm run build && npx vite preview --port ${port} --strictPort`, url: `http://localhost:${port}`, reuseExistingServer: true, timeout: 180_000 },
+    : { command: `npm run build && npx vite preview --port ${port} --strictPort`, url: `http://localhost:${port}`, reuseExistingServer: false, timeout: 180_000 },
 })

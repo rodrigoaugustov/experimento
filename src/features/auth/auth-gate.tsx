@@ -15,15 +15,15 @@ import { useAuth } from './auth-context'
 const schema = z.object({ email: z.email('E-mail inválido'), password: z.string().min(6, 'Mínimo de 6 caracteres') })
 type Values = z.infer<typeof schema>
 
-/** Exige login por e-mail/senha apenas quando VITE_AUTH_MODE=email. Nos demais modos, só renderiza os filhos. */
+/** Aguarda a sessão; exige login por e-mail/senha apenas quando VITE_AUTH_MODE=email. Modo public/demo: só renderiza os filhos. */
 export function AuthGate({ children }: { children: ReactNode }) {
   const { user, loading, signInWithPassword, signUp } = useAuth()
   const [mode, setMode] = useState<'in' | 'up'>('in')
   const { register, handleSubmit, formState: { errors, isSubmitting } } = useForm<Values>({ resolver: zodResolver(schema) })
 
-  if (isDemoMode || env.authMode !== 'email') return <>{children}</>
-  if (loading) return <LoadingState rows={1} />
-  if (user) return <>{children}</>
+  if (isDemoMode || env.authMode === 'public') return <>{children}</>
+  if (loading) return <LoadingState rows={1} /> // evita enviar dados antes de a sessão existir (RLS negaria)
+  if (env.authMode === 'anonymous' || user) return <>{children}</>
 
   const submit = async (v: Values) => {
     try {
